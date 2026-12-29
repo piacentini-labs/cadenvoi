@@ -2,8 +2,8 @@
 Gestion des expéditeurs SMTP avec chiffrement Fernet.
 Les mots de passe ne sont jamais stockés en clair.
 
-Les données sont stockées dans %APPDATA%/Cadenvoi/ (Windows) ou
-~/.config/cadenvoi/ (Linux/Mac) pour survivre aux mises à jour.
+Les données sont stockées dans %APPDATA%/Pli-Volant/ (Windows) ou
+~/.config/pli-volant/ (Linux/Mac) pour survivre aux mises à jour.
 """
 import json
 import os

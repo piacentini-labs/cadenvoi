@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "versions"
 WINDOWS = os.name == "nt"
-NAME = "Cadenvoi"
+NAME = "Pli-Volant"
 VERSION = next(l.split('"')[1] for l in (ROOT / "backend/__init__.py").read_text(encoding="utf-8").splitlines()
                if l.startswith("VERSION"))
 APPIMAGETOOL = "https://github.com/AppImage/appimagetool/releases/download/1.9.0/appimagetool-x86_64.AppImage"
@@ -102,9 +102,9 @@ def windows_python(work: Path):
     zipfile.ZipFile(archive).extractall(app / "python")
     signer = subprocess.run(
         ["powershell", "-NoProfile", "-Command",
-         "$s = Get-AuthenticodeSignature $env:CADENVOI_EXE; \"$($s.Status) $($s.SignerCertificate.Subject)\""],
+         "$s = Get-AuthenticodeSignature $env:PLI_VOLANT_EXE; \"$($s.Status) $($s.SignerCertificate.Subject)\""],
         # PSModulePath hérité de PowerShell 7 empêcherait Windows PowerShell de lire les signatures
-        env={**{k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}, "CADENVOI_EXE": str(app / "python/pythonw.exe")}, capture_output=True, text=True).stdout
+        env={**{k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}, "PLI_VOLANT_EXE": str(app / "python/pythonw.exe")}, capture_output=True, text=True).stdout
     if not signer.startswith("Valid ") or "Python Software Foundation" not in signer:
         sys.exit(f"Signature de Python inattendue : {signer}")
     run(sys.executable, "-m", "pip", "install", "-q", "--only-binary", ":all:", "--no-binary", "proxy_tools", "--no-compile",
@@ -118,7 +118,7 @@ def windows_python(work: Path):
         shutil.copy2(ROOT / f, app / f)
     copy_docs(app)
     (app / "portable.txt").write_text(PORTABLE_NOTE, encoding="ascii")
-    (app / "Cadenvoi.bat").write_text(
+    (app / "Pli-Volant.bat").write_text(
         '@echo off\nstart "" "%~dp0python\\pythonw.exe" "%~dp0launcher.py"\n', encoding="ascii", newline="\r\n")
     shutil.make_archive(str(OUT / f"{NAME}-{VERSION}-Windows-portable"), "zip", work, app.name)
 
@@ -134,35 +134,35 @@ def windows(app: Path, work: Path):
 
 
 def linux(app: Path, work: Path):
-    desktop = (ROOT / "packaging/linux/cadenvoi.desktop").read_text(encoding="utf-8").replace("\r", "")
+    desktop = (ROOT / "packaging/linux/pli-volant.desktop").read_text(encoding="utf-8").replace("\r", "")
     icon = ROOT / "frontend/static/icons/icon-192.png"
 
     deb = work / "deb"
-    shutil.copytree(app, deb / "opt/cadenvoi", symlinks=True)
-    for d in ("usr/bin", "usr/share/applications", "usr/share/icons/hicolor/192x192/apps", "usr/share/doc/cadenvoi", "DEBIAN"):
+    shutil.copytree(app, deb / "opt/pli-volant", symlinks=True)
+    for d in ("usr/bin", "usr/share/applications", "usr/share/icons/hicolor/192x192/apps", "usr/share/doc/pli-volant", "DEBIAN"):
         (deb / d).mkdir(parents=True)
-    (deb / "usr/bin/cadenvoi").symlink_to(f"/opt/cadenvoi/{NAME}")
-    (deb / "usr/share/applications/cadenvoi.desktop").write_text(desktop)
-    shutil.copy(icon, deb / "usr/share/icons/hicolor/192x192/apps/cadenvoi.png")
-    (deb / "usr/share/doc/cadenvoi/copyright").write_text(
+    (deb / "usr/bin/pli-volant").symlink_to(f"/opt/pli-volant/{NAME}")
+    (deb / "usr/share/applications/pli-volant.desktop").write_text(desktop)
+    shutil.copy(icon, deb / "usr/share/icons/hicolor/192x192/apps/pli-volant.png")
+    (deb / "usr/share/doc/pli-volant/copyright").write_text(
         (ROOT / "NOTICE").read_text(encoding="utf-8").replace("\r", "")
         + "\nTexte complet : /usr/share/common-licenses/GPL-3\n", encoding="utf-8")
     size = sum(f.stat().st_size for f in deb.rglob("*") if f.is_file() and not f.is_symlink()) // 1024
     (deb / "DEBIAN/control").write_text(
-        f"Package: cadenvoi\nVersion: {VERSION}\nArchitecture: amd64\nSection: mail\nPriority: optional\n"
+        f"Package: pli-volant\nVersion: {VERSION}\nArchitecture: amd64\nSection: mail\nPriority: optional\n"
         f"Installed-Size: {size}\nMaintainer: Jessy Piacentini <jessypiacentini1984@gmail.com>\n"
-        "Homepage: https://github.com/piacentini-labs/cadenvoi\n"
+        "Homepage: https://github.com/piacentini-labs/pli-volant\n"
         "Depends: libc6, libstdc++6, libgcc-s1, libnss3, libegl1, libgl1, libdrm2, libwayland-client0, libwayland-cursor0, libwayland-server0, "
         "libxcb1, libxcb-dri3-0, libxcb-cursor0, libxkbcommon-x11-0, libasound2t64 | libasound2\n"
         "Description: Campagnes email personnalisees\n Creation, envoi, programmation et bilan de campagnes email.\n Createur et developpeur : Jessy Piacentini (Piacentini Labs).\n")
     run("dpkg-deb", "--root-owner-group", "--build", deb, OUT / f"{NAME}-{VERSION}-Linux-amd64.deb")
 
     appdir = work / "AppDir"
-    shutil.copytree(app, appdir / "usr/lib/cadenvoi", symlinks=True)
-    (appdir / "cadenvoi.desktop").write_text(desktop)
-    shutil.copy(icon, appdir / "cadenvoi.png")
+    shutil.copytree(app, appdir / "usr/lib/pli-volant", symlinks=True)
+    (appdir / "pli-volant.desktop").write_text(desktop)
+    shutil.copy(icon, appdir / "pli-volant.png")
     start = appdir / "AppRun"
-    start.write_text(f'#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/usr/lib/cadenvoi/{NAME}" "$@"\n')
+    start.write_text(f'#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/usr/lib/pli-volant/{NAME}" "$@"\n')
     start.chmod(0o755)
     tool = work / "appimagetool"
     urllib.request.urlretrieve(APPIMAGETOOL, tool)
@@ -173,7 +173,7 @@ def linux(app: Path, work: Path):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="cadenvoi-", ignore_cleanup_errors=True) as tmp:
+    with tempfile.TemporaryDirectory(prefix="pli-volant-", ignore_cleanup_errors=True) as tmp:
         work = Path(tmp)
         (windows if WINDOWS else linux)(compile_app(work), work)
     files = sorted(f for f in OUT.iterdir() if f.is_file() and f.name != "SHA256SUMS.txt")

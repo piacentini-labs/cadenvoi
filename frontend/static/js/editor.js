@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   Cadenvoi — Éditeur riche (WYSIWYG) + pièces jointes
+   Pli Volant — Éditeur riche (WYSIWYG) + pièces jointes
    Chargé avant app.js. Utilise state, $, esc, toast, api (définis dans app.js).
    ═══════════════════════════════════════════════════ */
 'use strict';
@@ -9,7 +9,7 @@
 // ═══════════════════════════════════════════════════════════
 const RTE_DROP_TAGS  = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'META', 'LINK', 'TITLE', 'HEAD', 'NOSCRIPT', 'SVG', 'VIDEO', 'AUDIO', 'CANVAS']);
 const RTE_KEEP_TAGS  = new Set(['A', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'P', 'DIV', 'SPAN', 'BR', 'UL', 'OL', 'LI', 'H1', 'H2', 'H3', 'H4', 'FONT', 'IMG', 'HR', 'BLOCKQUOTE', 'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TD', 'TH', 'SUB', 'SUP', 'CENTER', 'PRE', 'CODE']);
-const RTE_ATTRS_OK   = new Set(['href', 'src', 'alt', 'style', 'size', 'color', 'face', 'width', 'height', 'align', 'valign', 'bgcolor', 'border', 'cellpadding', 'cellspacing', 'colspan', 'rowspan', 'target', 'title', 'data-cadenvoi']);
+const RTE_ATTRS_OK   = new Set(['href', 'src', 'alt', 'style', 'size', 'color', 'face', 'width', 'height', 'align', 'valign', 'bgcolor', 'border', 'cellpadding', 'cellspacing', 'colspan', 'rowspan', 'target', 'title', 'data-pli-volant']);
 const RTE_STYLE_BAD  = /expression|javascript:|behavior|binding|position\s*:|@import/i;
 
 function rteSafeUrl(url, isImg) {
@@ -62,7 +62,7 @@ function rteSanitize(html) {
 function rteUnwrap(html) {
   const doc = new DOMParser().parseFromString('<body>' + (html || '') + '</body>', 'text/html');
   const first = doc.body.children.length === 1 ? doc.body.children[0] : null;
-  if (first && first.tagName === 'DIV' && first.hasAttribute('data-cadenvoi')) return first.innerHTML;
+  if (first && first.tagName === 'DIV' && first.hasAttribute('data-pli-volant')) return first.innerHTML;
   return doc.body.innerHTML;
 }
 
@@ -138,7 +138,7 @@ function rteRestoreRange() {
 function rteCleanHtml() {
   const ed = rteEl();
   const inner = rteSanitize(ed.innerHTML);
-  return '<div data-cadenvoi="1" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222222">' + inner + '</div>';
+  return '<div data-pli-volant="1" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222222">' + inner + '</div>';
 }
 
 function rteIsEmpty() {
@@ -397,7 +397,7 @@ function refreshVariableSelect(columns) {
 //  SAUVEGARDE AUTOMATIQUE LOCALE (rien n'est perdu en cas de fermeture)
 // ═══════════════════════════════════════════════════════════
 let _autosaveTimer = null;
-const AUTOSAVE_KEY = 'cadenvoi_compose_v1';
+const AUTOSAVE_KEY = 'pli_volant_compose_v1';
 
 function scheduleAutosave() {
   clearTimeout(_autosaveTimer);

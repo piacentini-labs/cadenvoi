@@ -71,7 +71,7 @@ def fenetre():
         def voir(h, _):
             titre, r = ctypes.create_unicode_buffer(99), wintypes.RECT()
             user32.GetWindowTextW(h, titre, 99)
-            if titre.value == "Cadenvoi" and user32.IsWindowVisible(h):
+            if titre.value == "Pli Volant" and user32.IsWindowVisible(h):
                 user32.GetWindowRect(h, ctypes.byref(r))
                 tailles.append(r.right - r.left)
             return True
@@ -79,7 +79,7 @@ def fenetre():
         user32.EnumWindows(voir, 0)
         return max(tailles)
     arbre = subprocess.run(["xwininfo", "-root", "-tree"], capture_output=True, text=True).stdout
-    return max([0, *(int(m) for m in re.findall(r'"Cadenvoi": \(.*?\)\s+(\d+)x\d+', arbre))])
+    return max([0, *(int(m) for m in re.findall(r'"Pli Volant": \(.*?\)\s+(\d+)x\d+', arbre))])
 
 
 def attendre_fenetre():

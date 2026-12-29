@@ -1,6 +1,6 @@
 {
-  "name": "Cadenvoi",
-  "short_name": "Cadenvoi",
+  "name": "Pli Volant",
+  "short_name": "Pli Volant",
   "description": "Logiciel d'envoi d'emails personnalisés en série",
   "start_url": "/",
   "display": "standalone",

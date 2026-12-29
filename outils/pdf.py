@@ -7,9 +7,9 @@ from pypdf import PdfReader, PdfWriter
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 FICHES = [  # source, sortie, langue, titre, sous-titre
-    ("guide-utilisateur.fr.md", "Cadenvoi-1.0.0-Guide-FR.pdf", "fr", "Guide d'utilisation", "Windows et Linux, éditions classiques et portables"),
-    ("user-guide.en.md", "Cadenvoi-1.0.0-Guide-EN.pdf", "en", "User guide", "Windows and Linux, installed and portable editions"),
-    ("presentation.fr.md", "Cadenvoi-1.0.0-Presentation-FR.pdf", "fr", "Présentation", "Campagnes email personnalisées, au bon rythme"),
+    ("guide-utilisateur.fr.md", "Pli-Volant-1.0.0-Guide-FR.pdf", "fr", "Guide d'utilisation", "Windows et Linux, éditions classiques et portables"),
+    ("user-guide.en.md", "Pli-Volant-1.0.0-Guide-EN.pdf", "en", "User guide", "Windows and Linux, installed and portable editions"),
+    ("presentation.fr.md", "Pli-Volant-1.0.0-Presentation-FR.pdf", "fr", "Présentation", "Campagnes email personnalisées, au bon rythme"),
 ]
 CSS = """@page{size:A4;margin:18mm 17mm 20mm}@page:first{margin:0}
 body{font:10.5pt/1.5 'Segoe UI',Arial,sans-serif;color:#1c2333;margin:0}
@@ -32,8 +32,8 @@ def main():
             fr = langue == "fr"
             page_html = DOCS / f".{sortie}.html"
             page_html.write_text(
-                f'<!doctype html><html lang="{langue}"><meta charset="utf-8"><title>Cadenvoi 1.0.0 – {titre}</title><style>{CSS}</style>'
-                f'<div class="c"><div><img src="../frontend/static/icons/cadenvoi.svg" alt=""></div><h1>Cadenvoi</h1><h2>{titre}</h2><p>{sous}</p>'
+                f'<!doctype html><html lang="{langue}"><meta charset="utf-8"><title>Pli Volant 1.0.0 – {titre}</title><style>{CSS}</style>'
+                f'<div class="c"><div><img src="../frontend/static/icons/pli-volant.svg" alt=""></div><h1>Pli Volant</h1><h2>{titre}</h2><p>{sous}</p>'
                 f'<div class="b"><p>Version 1.0.0</p><p>{"Créateur et développeur" if fr else "Creator and developer"} : Jessy Piacentini</p>'
                 f'<p>{"Éditeur" if fr else "Publisher"} : Piacentini Labs</p><p>Copyright © 2026 Jessy Piacentini · '
                 f'{"Licence" if fr else "License"} GPL-3.0-only</p></div></div>{corps}</html>', encoding="utf-8")
@@ -43,12 +43,12 @@ def main():
             page.pdf(path=cible, prefer_css_page_size=True, print_background=True, tagged=True, outline=True, display_header_footer=True,
                      header_template="<span></span>",
                      footer_template='<div style="font:8px Segoe UI;color:#667;width:100%;padding:0 17mm;display:flex;justify-content:space-between">'
-                                     '<span>Cadenvoi 1.0.0 · Jessy Piacentini · GPL-3.0-only</span><span class="pageNumber"></span></div>')
+                                     '<span>Pli Volant 1.0.0 · Jessy Piacentini · GPL-3.0-only</span><span class="pageNumber"></span></div>')
             page.close()
             page_html.unlink()
             w = PdfWriter(clone_from=PdfReader(cible))
-            w.add_metadata({"/Title": f"Cadenvoi 1.0.0 – {titre}", "/Author": "Jessy Piacentini", "/Subject": sous,
-                            "/Keywords": "Cadenvoi, Piacentini Labs, GPL-3.0-only", "/Creator": "Piacentini Labs", "/Producer": "pypdf"})
+            w.add_metadata({"/Title": f"Pli Volant 1.0.0 – {titre}", "/Author": "Jessy Piacentini", "/Subject": sous,
+                            "/Keywords": "Pli Volant, Piacentini Labs, GPL-3.0-only", "/Creator": "Piacentini Labs", "/Producer": "pypdf"})
             w.write(cible)
             print(sortie, len(w.pages), "pages")
         b.close()

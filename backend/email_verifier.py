@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-  Cadenvoi — Module de vérification d'adresses email
+  Pli Volant — Module de vérification d'adresses email
 --------------------------------------------------------------------------------
   Pipeline : Import → Vérification auto → Nettoyage → Export
   Vérifie :
@@ -208,7 +208,7 @@ def check_mx(domain: str, timeout: float = 5.0) -> tuple[bool, list[str]]:
 
 
 def check_smtp(email: str, mx_hosts: list[str], timeout: int = 10,
-               from_addr: str = "verify@cadenvoi.local") -> str:
+               from_addr: str = "verify@pli-volant.local") -> str:
     """Vérification SMTP via RCPT TO.
     Retourne: 'ok', 'fail', 'timeout', 'error', 'greylisted'.
     Anti-spam : un seul essai, pas de pipeline, timeout court.
@@ -220,13 +220,13 @@ def check_smtp(email: str, mx_hosts: list[str], timeout: int = 10,
         try:
             smtp = smtplib.SMTP(timeout=timeout)
             smtp.connect(mx, 25)
-            smtp.ehlo("cadenvoi.local")
+            smtp.ehlo("pli-volant.local")
 
             # Certains serveurs demandent STARTTLS
             if smtp.has_extn("STARTTLS"):
                 try:
                     smtp.starttls()
-                    smtp.ehlo("cadenvoi.local")
+                    smtp.ehlo("pli-volant.local")
                 except Exception:
                     pass
 

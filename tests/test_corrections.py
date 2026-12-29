@@ -1,5 +1,5 @@
 """
-Tests automatisés pour les corrections Cadenvoi.
+Tests automatisés pour les corrections Pli Volant.
 Couvre :
   - Priorité 1 : moteur de personnalisation / balises
   - Priorité 2 : gestion correcte des statuts d'envoi

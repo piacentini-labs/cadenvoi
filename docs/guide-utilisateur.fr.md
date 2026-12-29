@@ -2,20 +2,20 @@
 
 ## 1. Choisir et installer une édition
 
-Les quatre éditions ont les mêmes fonctions. Elles se trouvent sur la [page de téléchargement](https://github.com/piacentini-labs/cadenvoi/releases/latest).
+Les quatre éditions ont les mêmes fonctions. Elles se trouvent sur la [page de téléchargement](https://github.com/piacentini-labs/pli-volant/releases/latest).
 
 ### Windows, édition classique
 
-1. Ouvrez `Cadenvoi-1.0.0-Windows-installeur.exe`.
+1. Ouvrez `Pli-Volant-1.0.0-Windows-installeur.exe`.
 2. Suivez l'assistant. Aucun droit d'administrateur n'est nécessaire.
-3. Lancez **Cadenvoi** depuis le menu Démarrer.
+3. Lancez **Pli Volant** depuis le menu Démarrer.
 
-Pour désinstaller : Paramètres de Windows, Applications, Cadenvoi. Vos données restent dans `%APPDATA%\Cadenvoi` ; supprimez ce dossier si vous n'en voulez plus.
+Pour désinstaller : Paramètres de Windows, Applications, Pli Volant. Vos données restent dans `%APPDATA%\Pli-Volant` ; supprimez ce dossier si vous n'en voulez plus.
 
 ### Windows, édition portable
 
-1. Clic droit sur `Cadenvoi-1.0.0-Windows-portable.zip`, puis **Extraire tout**. N'ouvrez rien directement depuis le ZIP.
-2. Dans le dossier `Cadenvoi-portable`, double-cliquez sur `Cadenvoi.bat`.
+1. Clic droit sur `Pli-Volant-1.0.0-Windows-portable.zip`, puis **Extraire tout**. N'ouvrez rien directement depuis le ZIP.
+2. Dans le dossier `Pli-Volant-portable`, double-cliquez sur `Pli-Volant.bat`.
 
 Vous pouvez placer ce dossier sur une clé USB. Vos données restent dans son sous-dossier `data`.
 
@@ -24,16 +24,16 @@ Vous pouvez placer ce dossier sur une clé USB. Vos données restent dans son so
 Pour Ubuntu 22.04 ou plus récent, Debian 12 ou plus récent, et leurs dérivés :
 
 ```
-sudo apt install ./Cadenvoi-1.0.0-Linux-amd64.deb
+sudo apt install ./Pli-Volant-1.0.0-Linux-amd64.deb
 ```
 
-Lancez ensuite **Cadenvoi** depuis le menu des applications, ou avec la commande `cadenvoi`. Pour désinstaller : `sudo apt remove cadenvoi`.
+Lancez ensuite **Pli Volant** depuis le menu des applications, ou avec la commande `pli-volant`. Pour désinstaller : `sudo apt remove pli-volant`.
 
 ### Linux, édition portable
 
 ```
-chmod +x Cadenvoi-1.0.0-Linux-portable-x86_64.AppImage
-./Cadenvoi-1.0.0-Linux-portable-x86_64.AppImage
+chmod +x Pli-Volant-1.0.0-Linux-portable-x86_64.AppImage
+./Pli-Volant-1.0.0-Linux-portable-x86_64.AppImage
 ```
 
 Vos données restent dans un dossier `data`, à côté du fichier.
@@ -42,12 +42,12 @@ Vos données restent dans un dossier `data`, à côté du fichier.
 
 | Édition | Emplacement |
 |---|---|
-| Windows classique | `%APPDATA%\Cadenvoi` |
+| Windows classique | `%APPDATA%\Pli-Volant` |
 | Windows portable | `data`, dans le dossier du programme |
-| Linux classique | `~/.local/share/cadenvoi` et `~/.config/cadenvoi` |
+| Linux classique | `~/.local/share/pli-volant` et `~/.config/pli-volant` |
 | Linux portable | `data`, à côté de l'AppImage |
 
-**Sauvegarde :** fermez Cadenvoi, puis copiez ce dossier. **Édition portable :** la clé qui protège vos mots de passe voyage avec le dossier. Quiconque obtient la clé USB peut envoyer des messages en votre nom.
+**Sauvegarde :** fermez Pli Volant, puis copiez ce dossier. **Édition portable :** la clé qui protège vos mots de passe voyage avec le dossier. Quiconque obtient la clé USB peut envoyer des messages en votre nom.
 
 ## 2. Ajouter un expéditeur
 
@@ -74,7 +74,7 @@ alice@example.org;Alice;Lyon
 bruno@example.org;Bruno;Nantes
 ```
 
-Dans **Campagne**, déposez le fichier dans **Contacts CSV** et vérifiez la colonne des adresses. Cadenvoi travaille sur une copie de votre fichier.
+Dans **Campagne**, déposez le fichier dans **Contacts CSV** et vérifiez la colonne des adresses. Pli Volant travaille sur une copie de votre fichier.
 
 ![Liste importée et message personnalisé](images/campagne.png)
 
@@ -99,7 +99,7 @@ Dans **Options**, réglez le délai entre deux messages et, si besoin, une limit
 
 - Par défaut, un expéditeur envoie au maximum **100 messages sur 24 heures**. Au-delà, la campagne attend et reprend seule. Changez ce nombre dans **Paramètres** selon les règles de votre fournisseur.
 - **Rotation** : plusieurs expéditeurs se partagent la campagne.
-- L'ordinateur doit rester allumé et Cadenvoi ouvert. Un envoi manqué part au prochain lancement.
+- L'ordinateur doit rester allumé et Pli Volant ouvert. Un envoi manqué part au prochain lancement.
 - **Arrêter** suspend la campagne ; elle peut être reprise depuis **Historique**.
 
 ## 6. Lire le bilan
@@ -148,7 +148,7 @@ Le relais n'enregistre ni adresse email ni adresse IP. Informez vos destinataire
 |---|---|
 | Windows affiche « Éditeur inconnu » | Vérifiez l'empreinte du fichier, puis **Informations complémentaires** et **Exécuter quand même**. |
 | Windows 11 bloque l'installeur sans autre choix | Utilisez l'édition portable. |
-| « Cadenvoi est déjà ouvert » | Une fenêtre utilise déjà ces données : retrouvez-la dans la barre des tâches. |
+| « Pli Volant est déjà ouvert » | Une fenêtre utilise déjà ces données : retrouvez-la dans la barre des tâches. |
 | Fenêtre vide sous Windows | Installez [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/), présent d'origine dans Windows 11. |
 | L'AppImage ne démarre pas | Installez FUSE 2 (`libfuse2` ou `libfuse2t64`), ou lancez-la avec `--appimage-extract-and-run`. |
 | « Authentification refusée » | Vérifiez l'identifiant, le port et la sécurité ; essayez un mot de passe d'application. |
@@ -160,9 +160,9 @@ Vérifier un téléchargement sous Windows : `Get-FileHash .\nom-du-fichier`, pu
 
 ## 13. Questions fréquentes
 
-**Cadenvoi envoie-t-il les messages par ses propres serveurs ?** Non. Tout part par votre fournisseur de messagerie.
+**Pli Volant envoie-t-il les messages par ses propres serveurs ?** Non. Tout part par votre fournisseur de messagerie.
 
-**Mes listes sont-elles transmises ?** Non, sauf aux serveurs nécessaires : messagerie, vérification et recherches que vous lancez. Voir la [confidentialité](https://github.com/piacentini-labs/cadenvoi/blob/main/PRIVACY.md).
+**Mes listes sont-elles transmises ?** Non, sauf aux serveurs nécessaires : messagerie, vérification et recherches que vous lancez. Voir la [confidentialité](https://github.com/piacentini-labs/pli-volant/blob/main/PRIVACY.md).
 
 **Puis-je envoyer des milliers de messages par jour ?** Cela dépend de votre fournisseur. Dépasser ses limites peut faire suspendre votre boîte.
 
@@ -172,6 +172,6 @@ Vérifier un téléchargement sous Windows : `Get-FileHash .\nom-du-fichier`, pu
 
 ## 14. Licence et crédits
 
-Cadenvoi 1.0.0. Créateur et développeur : **Jessy Piacentini**. Éditeur : Piacentini Labs. Copyright © 2026 Jessy Piacentini. Logiciel libre sous licence GPL-3.0-only, sans aucune garantie. Les composants de tiers gardent leur propre licence, décrite dans `THIRD-PARTY-NOTICES.md`.
+Pli Volant 1.0.0. Créateur et développeur : **Jessy Piacentini**. Éditeur : Piacentini Labs. Copyright © 2026 Jessy Piacentini. Logiciel libre sous licence GPL-3.0-only, sans aucune garantie. Les composants de tiers gardent leur propre licence, décrite dans `THIRD-PARTY-NOTICES.md`.
 
-Code source et signalement d'un problème : [github.com/piacentini-labs/cadenvoi](https://github.com/piacentini-labs/cadenvoi)
+Code source et signalement d'un problème : [github.com/piacentini-labs/pli-volant](https://github.com/piacentini-labs/pli-volant)

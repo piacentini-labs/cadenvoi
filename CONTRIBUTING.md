@@ -1,6 +1,6 @@
 # Contribuer / Contributing
 
-Signalez un problème ou proposez une idée dans les [Issues](https://github.com/piacentini-labs/cadenvoi/issues). Indiquez l'édition, le système et les étapes. Retirez toute adresse réelle et tout mot de passe des captures et journaux.
+Signalez un problème ou proposez une idée dans les [Issues](https://github.com/piacentini-labs/pli-volant/issues). Indiquez l'édition, le système et les étapes. Retirez toute adresse réelle et tout mot de passe des captures et journaux.
 
 *Report bugs and ideas in Issues. State the edition, system and steps. Remove real addresses and passwords from screenshots and logs.*
 

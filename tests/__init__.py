@@ -4,6 +4,6 @@ import os
 import shutil
 import tempfile
 
-_dir = tempfile.mkdtemp(prefix="cadenvoi-tests-")
-os.environ["CADENVOI_DATA_DIR"] = _dir
+_dir = tempfile.mkdtemp(prefix="pli-volant-tests-")
+os.environ["PLI_VOLANT_DATA_DIR"] = _dir
 atexit.register(shutil.rmtree, _dir, ignore_errors=True)

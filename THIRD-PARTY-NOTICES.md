@@ -1,6 +1,6 @@
 # Composants de tiers
 
-Cadenvoi est distribué sous licence GPL-3.0-only. Il contient ou utilise les composants ci-dessous, qui gardent
+Pli Volant est distribué sous licence GPL-3.0-only. Il contient ou utilise les composants ci-dessous, qui gardent
 leur propre licence et leurs propres auteurs. Toutes ces licences sont compatibles avec cette distribution.
 
 *Third-party components keep their own licenses. All of them are compatible with this GPL-3.0-only distribution.*

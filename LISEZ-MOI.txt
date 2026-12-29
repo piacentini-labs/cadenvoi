@@ -1,18 +1,18 @@
-CADENVOI 1.0.0
+PLI VOLANT 1.0.0
 ==============
 Createur et developpeur : Jessy Piacentini - Piacentini Labs
 Copyright (C) 2026 Jessy Piacentini - Licence GPL-3.0-only (fichier LICENSE)
 
 DEMARRER
-  Windows installe   menu Demarrer > Cadenvoi
-  Windows portable   extrayez tout le ZIP, puis double-cliquez sur Cadenvoi.bat
-  Linux installe     menu des applications > Cadenvoi
-  Linux portable     chmod +x Cadenvoi-1.0.0-Linux-portable-x86_64.AppImage, puis double-clic
+  Windows installe   menu Demarrer > Pli Volant
+  Windows portable   extrayez tout le ZIP, puis double-cliquez sur Pli-Volant.bat
+  Linux installe     menu des applications > Pli Volant
+  Linux portable     chmod +x Pli-Volant-1.0.0-Linux-portable-x86_64.AppImage, puis double-clic
 
 OU SONT MES DONNEES ?
-  Windows installe   %APPDATA%\Cadenvoi
+  Windows installe   %APPDATA%\Pli-Volant
   Windows portable   dossier "data" a cote du programme
-  Linux installe     ~/.local/share/cadenvoi et ~/.config/cadenvoi
+  Linux installe     ~/.local/share/pli-volant et ~/.config/pli-volant
   Linux portable     dossier "data" a cote de l'AppImage
 
 VERSION PORTABLE : ATTENTION
@@ -25,4 +25,4 @@ WINDOWS 11 REFUSE L'INSTALLEUR ?
   applications" est actif, utilisez l'edition portable (Python officiel signe).
 
 GUIDE COMPLET, AIDE ET CODE SOURCE
-  https://github.com/piacentini-labs/cadenvoi
+  https://github.com/piacentini-labs/pli-volant

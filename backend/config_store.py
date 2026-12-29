@@ -15,7 +15,7 @@ DEFAULTS = {
     "password_salt": "",
     "rate_limit_per_hour": 0,   # 0 = illimité
     "default_delay": 5,
-    "app_name": "Cadenvoi",
+    "app_name": "Pli Volant",
     "daily_limit": 100,         # envois maximum par expéditeur sur 24 h glissantes
     "unsubscribe_enabled": True,
     "relay_url": "",            # adresse publique du relais de suivi

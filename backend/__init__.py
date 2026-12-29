@@ -1,4 +1,4 @@
-"""Backend package — Cadenvoi."""
+"""Backend package — Pli Volant."""
 import os
 import sys
 import shutil
@@ -25,25 +25,25 @@ def is_portable() -> bool:
 def _system_user_dir() -> Path:
     if sys.platform == "win32":
         appdata = os.environ.get("APPDATA", "")
-        return (Path(appdata) if appdata else Path.home() / "AppData" / "Roaming") / "Cadenvoi"
-    return Path.home() / ".config" / "cadenvoi"
+        return (Path(appdata) if appdata else Path.home() / "AppData" / "Roaming") / "Pli-Volant"
+    return Path.home() / ".config" / "pli-volant"
 
 
 def get_data_dir() -> Path:
     """Dossier des données (campagnes, historique, pièces jointes).
-    - CADENVOI_DATA_DIR              : dossier imposé (tests)
+    - PLI_VOLANT_DATA_DIR              : dossier imposé (tests)
     - sources, version portable, ou ancien dossier data/ déjà présent : à côté du programme
     - version installée         : dossier de l'utilisateur
     """
     base = _app_base()
-    if os.environ.get("CADENVOI_DATA_DIR"):
-        d = Path(os.environ["CADENVOI_DATA_DIR"])
+    if os.environ.get("PLI_VOLANT_DATA_DIR"):
+        d = Path(os.environ["PLI_VOLANT_DATA_DIR"])
     elif not getattr(sys, "frozen", False) or is_portable() or (base / "data").is_dir():
         d = base / "data"
     elif sys.platform == "win32":
         d = _system_user_dir() / "data"
     else:
-        d = Path.home() / ".local" / "share" / "cadenvoi"
+        d = Path.home() / ".local" / "share" / "pli-volant"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -52,7 +52,7 @@ def get_user_data_dir() -> Path:
     """Dossier des expéditeurs et de la clé de chiffrement.
     Version portable : avec les données, pour suivre la clé USB. Sinon : dossier de l'utilisateur.
     """
-    if os.environ.get("CADENVOI_DATA_DIR"):
+    if os.environ.get("PLI_VOLANT_DATA_DIR"):
         return get_data_dir()
     if is_portable():
         d = get_data_dir()

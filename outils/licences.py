@@ -10,7 +10,7 @@ KNOWN = {"blinker": "MIT", "clr_loader": "MIT", "itsdangerous": "BSD-3-Clause", 
          "pywebview": "BSD-3-Clause", "beautifulsoup4": "MIT", "proxy_tools": "MIT (code dérivé de Werkzeug, BSD-3-Clause)"}
 HEAD = """# Composants de tiers
 
-Cadenvoi est distribué sous licence GPL-3.0-only. Il contient ou utilise les composants ci-dessous, qui gardent
+Pli Volant est distribué sous licence GPL-3.0-only. Il contient ou utilise les composants ci-dessous, qui gardent
 leur propre licence et leurs propres auteurs. Toutes ces licences sont compatibles avec cette distribution.
 
 *Third-party components keep their own licenses. All of them are compatible with this GPL-3.0-only distribution.*

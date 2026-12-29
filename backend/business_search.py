@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-  Cadenvoi - Recherche B2B par secteur + ville
+  Pli Volant - Recherche B2B par secteur + ville
 --------------------------------------------------------------------------------
   Deux moteurs combines :
 
@@ -192,7 +192,7 @@ def get_city_bbox(city: str, country: str, postal_code: str = "",
         r = requests.get(
             "https://nominatim.openstreetmap.org/search",
             params={"q": query, "format": "json", "limit": 1},
-            headers={"User-Agent": f"Cadenvoi/{VERSION} (+https://github.com/piacentini-labs/cadenvoi)"},
+            headers={"User-Agent": f"Pli-Volant/{VERSION} (+https://github.com/piacentini-labs/pli-volant)"},
             timeout=10
         )
         r.raise_for_status()
@@ -241,7 +241,7 @@ def search_osm(sector: str, city: str, country: str = "Belgium",
 
     # Headers requis par certains miroirs Overpass
     headers = {
-        "User-Agent": f"Cadenvoi/{VERSION} (+https://github.com/piacentini-labs/cadenvoi)",
+        "User-Agent": f"Pli-Volant/{VERSION} (+https://github.com/piacentini-labs/pli-volant)",
         "Accept": "*/*",
         "Content-Type": "application/x-www-form-urlencoded",
     }

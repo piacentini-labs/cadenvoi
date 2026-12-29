@@ -2,7 +2,7 @@
 
 **Vos campagnes email personnalisées, envoyées au bon rythme, depuis votre ordinateur.**
 
-Cadenvoi est un logiciel libre et gratuit pour Windows et Linux. Il envoie une campagne à une liste de contacts par votre propre messagerie, en respectant ses limites.
+Pli Volant est un logiciel libre et gratuit pour Windows et Linux. Il envoie une campagne à une liste de contacts par votre propre messagerie, en respectant ses limites.
 
 ![Préparation d'une campagne](images/campagne.png)
 
@@ -29,8 +29,14 @@ Les éditions portables fonctionnent sans installation et gardent leurs données
 
 Listes, brouillons et journaux restent sur votre ordinateur. Les mots de passe d'envoi y sont chiffrés. Aucun compte à créer, aucune statistique d'usage transmise.
 
+## L'histoire du projet
+
+Jessy Piacentini pense ce projet depuis plus de deux ans et y travaille depuis un an et demi. Il en a fait plusieurs versions d'essai et a recommencé plusieurs fois. La version 1.0.0 est la première qu'il juge prête à être publiée.
+
+Un **pli**, c'est une lettre. **Pli Volant**, c'est la lettre qui s'envole vers chacun de vos contacts.
+
 ## Auteur et licence
 
 Créateur et développeur : **Jessy Piacentini**. Éditeur : Piacentini Labs. Copyright © 2026 Jessy Piacentini. Licence GPL-3.0-only.
 
-Téléchargement et code source : [github.com/piacentini-labs/cadenvoi](https://github.com/piacentini-labs/cadenvoi)
+Téléchargement et code source : [github.com/piacentini-labs/pli-volant](https://github.com/piacentini-labs/pli-volant)

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   Cadenvoi — Application JS
+   Pli Volant — Application JS
    ═══════════════════════════════════════════════════ */
 'use strict';
 
@@ -1070,7 +1070,7 @@ async function pollCampaign() {
     hide('pulse-dot');
     if (s.status === 'completed') {
       const text = `Campagne terminée : ${s.success} succès, ${s.failed} échec(s).`;
-      if ('Notification' in window && Notification.permission === 'granted') new Notification('Cadenvoi', { body: text, icon: '/static/icons/icon-192.png' });
+      if ('Notification' in window && Notification.permission === 'granted') new Notification('Pli Volant', { body: text, icon: '/static/icons/icon-192.png' });
       toast(text, 'success', 8000);
       openReport(s.campaign_id);
     } else if (s.note) toast(s.note, 'warning', 8000);

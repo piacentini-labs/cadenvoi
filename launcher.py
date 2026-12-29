@@ -12,7 +12,7 @@ import threading
 import time
 from contextlib import closing
 
-APP_TITLE = "Cadenvoi"
+APP_TITLE = "Pli Volant"
 WINDOW_W, WINDOW_H = 1400, 900
 MIN_W, MIN_H = 1024, 680
 
@@ -125,7 +125,7 @@ class NativeApi:
 def main():
     import app
     if app.ALREADY_OPEN:
-        show_error_gui(APP_TITLE, "Cadenvoi est déjà ouvert avec ces donnees.")
+        show_error_gui(APP_TITLE, "Pli Volant est déjà ouvert avec ces donnees.")
         sys.exit(1)
     port = find_free_port(5000)
     url  = f"http://127.0.0.1:{port}"

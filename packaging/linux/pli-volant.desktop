@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Cadenvoi
+Name=Pli Volant
 Comment=Campagnes email personnalisées
-Exec=cadenvoi
-Icon=cadenvoi
+Exec=pli-volant
+Icon=pli-volant
 Terminal=false
 Categories=Network;Email;

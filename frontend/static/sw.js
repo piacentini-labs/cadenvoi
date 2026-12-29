@@ -1,5 +1,5 @@
-// Service Worker — Cadenvoi
-const CACHE_NAME = 'cadenvoi-1.0.0';
+// Service Worker — Pli Volant
+const CACHE_NAME = 'pli-volant-1.0.0';
 const STATIC_ASSETS = [
   '/static/css/style.css',
   '/static/js/app.js',
@@ -71,7 +71,7 @@ self.addEventListener('fetch', event => {
 // Notifications push de fin de campagne
 self.addEventListener('push', event => {
   const data = event.data ? event.data.json() : {};
-  const title = data.title || 'Cadenvoi';
+  const title = data.title || 'Pli Volant';
   const body = data.body || 'Campagne terminée.';
   event.waitUntil(
     self.registration.showNotification(title, {

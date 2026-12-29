@@ -47,7 +47,7 @@ def _extract_inline_images(html: str):
             data = base64.b64decode(re.sub(r"\s+", "", m.group(3)))
         except Exception:
             return m.group(0)
-        cid = f"img{len(images) + 1}.{uuid.uuid4().hex[:12]}@cadenvoi"
+        cid = f"img{len(images) + 1}.{uuid.uuid4().hex[:12]}@pli-volant"
         images.append((cid, subtype, data))
         return f"{m.group(1)}cid:{cid}{m.group(4)}"
 

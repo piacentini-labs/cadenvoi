@@ -1,23 +1,23 @@
 ﻿; Installeur Windows, par utilisateur (aucun droit administrateur). Lancé par release.py.
 [Setup]
-AppId={{B0B6F6D5-3C1E-4E0A-9C6B-7D1F2A58C9E4}
-AppName=Cadenvoi
+AppId={{8E7F0588-A8C2-4AF1-BE86-58E8699B7436}
+AppName=Pli Volant
 AppVersion={#Version}
 AppPublisher=Piacentini Labs
 AppPublisherURL=https://jessy-piacentini.com/
-AppSupportURL=https://github.com/piacentini-labs/cadenvoi
+AppSupportURL=https://github.com/piacentini-labs/pli-volant
 AppCopyright=Copyright (C) 2026 Jessy Piacentini
 VersionInfoVersion={#Version}
 VersionInfoCompany=Piacentini Labs
-VersionInfoDescription=Installation de Cadenvoi
+VersionInfoDescription=Installation de Pli Volant
 LicenseFile=..\LICENSE
-DefaultDirName={localappdata}\Programs\Cadenvoi
+DefaultDirName={localappdata}\Programs\Pli-Volant
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir={#Out}
-OutputBaseFilename=Cadenvoi-{#Version}-Windows-installeur
+OutputBaseFilename=Pli-Volant-{#Version}-Windows-installeur
 SetupIconFile=..\frontend\static\icons\icon.ico
-UninstallDisplayIcon={app}\Cadenvoi.exe
+UninstallDisplayIcon={app}\Pli-Volant.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -37,8 +37,8 @@ Source: "{#Source}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 Type: filesandordirs; Name: "{app}\_internal"
 
 [Icons]
-Name: "{autoprograms}\Cadenvoi"; Filename: "{app}\Cadenvoi.exe"
-Name: "{autodesktop}\Cadenvoi"; Filename: "{app}\Cadenvoi.exe"; Tasks: bureau
+Name: "{autoprograms}\Pli Volant"; Filename: "{app}\Pli-Volant.exe"
+Name: "{autodesktop}\Pli Volant"; Filename: "{app}\Pli-Volant.exe"; Tasks: bureau
 
 [Run]
-Filename: "{app}\Cadenvoi.exe"; Description: "Ouvrir Cadenvoi"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\Pli-Volant.exe"; Description: "Ouvrir Pli Volant"; Flags: postinstall nowait skipifsilent

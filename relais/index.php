@@ -1,5 +1,5 @@
 <?php
-// Relais de suivi "Cadenvoi". Aucune adresse email ni adresse IP n'est enregistrée.
+// Relais de suivi "Pli Volant". Aucune adresse email ni adresse IP n'est enregistrée.
 declare(strict_types=1);
 $config = require __DIR__ . '/config.php';
 $secret = $config['secret'];

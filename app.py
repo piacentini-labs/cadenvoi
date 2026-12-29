@@ -1,5 +1,5 @@
 """
-Cadenvoi — Application principale Flask.
+Pli Volant — Application principale Flask.
 Lance le serveur local et ouvre le navigateur automatiquement.
 """
 import atexit
@@ -158,7 +158,7 @@ def login_page():
         return redirect(url_for("index"))
     if session.get("authenticated"):
         return redirect(url_for("index"))
-    return render_template("login.html", app_name=cfg.get("app_name", "Cadenvoi"))
+    return render_template("login.html", app_name=cfg.get("app_name", "Pli Volant"))
 
 
 @app.route("/api/auth/login", methods=["POST"])
@@ -1238,11 +1238,11 @@ def api_verify_is_verified():
 
 if __name__ == "__main__":
     if ALREADY_OPEN:
-        sys.exit("Cadenvoi est déjà ouvert avec ces données.")
+        sys.exit("Pli Volant est déjà ouvert avec ces données.")
     # Ne PAS ouvrir le navigateur : le launcher.py gère la fenêtre native.
     # Si l'utilisateur lance app.py directement, il accède via l'URL affichée.
     print("=" * 55)
-    print("  Cadenvoi — Serveur démarré")
+    print("  Pli Volant — Serveur démarré")
     print("  Adresse : http://localhost:5000")
     print("  Ctrl+C pour arrêter")
     print("=" * 55)

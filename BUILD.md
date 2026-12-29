@@ -1,4 +1,4 @@
-# Construire Cadenvoi / Building Cadenvoi
+# Construire Pli Volant / Building Pli Volant
 
 Python 3.13, 64 bits.
 
@@ -13,7 +13,7 @@ python launcher.py
 
 Sous Linux, ajoutez / On Linux, also run: `pip install "pywebview[pyside6]" -c versions-testees.txt`.
 
-`CADENVOI_DATA_DIR` choisit un autre dossier de données / selects another data folder.
+`PLI_VOLANT_DATA_DIR` choisit un autre dossier de données / selects another data folder.
 
 ## Tests
 

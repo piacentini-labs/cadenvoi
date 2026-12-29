@@ -1,46 +1,46 @@
 # User guide
 
-The Cadenvoi interface is in French. This guide gives the French labels in bold, with their meaning.
+The Pli Volant interface is in French. This guide gives the French labels in bold, with their meaning.
 
 ## 1. Choose and install an edition
 
-All four editions have the same features. Get them from the [download page](https://github.com/piacentini-labs/cadenvoi/releases/latest).
+All four editions have the same features. Get them from the [download page](https://github.com/piacentini-labs/pli-volant/releases/latest).
 
 ### Windows, installed
 
-Open `Cadenvoi-1.0.0-Windows-installeur.exe` and follow the assistant. No administrator rights are needed. Uninstall from Windows Settings, Apps. Your data stays in `%APPDATA%\Cadenvoi`; delete that folder if you no longer need it.
+Open `Pli-Volant-1.0.0-Windows-installeur.exe` and follow the assistant. No administrator rights are needed. Uninstall from Windows Settings, Apps. Your data stays in `%APPDATA%\Pli-Volant`; delete that folder if you no longer need it.
 
 ### Windows, portable
 
-Right-click `Cadenvoi-1.0.0-Windows-portable.zip`, choose **Extract All**, then double-click `Cadenvoi.bat` in the `Cadenvoi-portable` folder. The folder can live on a USB stick.
+Right-click `Pli-Volant-1.0.0-Windows-portable.zip`, choose **Extract All**, then double-click `Pli-Volant.bat` in the `Pli-Volant-portable` folder. The folder can live on a USB stick.
 
 ### Linux, installed
 
 For Ubuntu 22.04 or later, Debian 12 or later, and derivatives:
 
 ```
-sudo apt install ./Cadenvoi-1.0.0-Linux-amd64.deb
+sudo apt install ./Pli-Volant-1.0.0-Linux-amd64.deb
 ```
 
-Start **Cadenvoi** from the applications menu or with `cadenvoi`. Remove it with `sudo apt remove cadenvoi`.
+Start **Pli Volant** from the applications menu or with `pli-volant`. Remove it with `sudo apt remove pli-volant`.
 
 ### Linux, portable
 
 ```
-chmod +x Cadenvoi-1.0.0-Linux-portable-x86_64.AppImage
-./Cadenvoi-1.0.0-Linux-portable-x86_64.AppImage
+chmod +x Pli-Volant-1.0.0-Linux-portable-x86_64.AppImage
+./Pli-Volant-1.0.0-Linux-portable-x86_64.AppImage
 ```
 
 ### Where is my data?
 
 | Edition | Location |
 |---|---|
-| Windows, installed | `%APPDATA%\Cadenvoi` |
+| Windows, installed | `%APPDATA%\Pli-Volant` |
 | Windows, portable | `data`, inside the program folder |
-| Linux, installed | `~/.local/share/cadenvoi` and `~/.config/cadenvoi` |
+| Linux, installed | `~/.local/share/pli-volant` and `~/.config/pli-volant` |
 | Linux, portable | `data`, next to the AppImage |
 
-To back up, close Cadenvoi and copy that folder. In a portable edition, the key protecting your passwords travels with the folder: whoever gets the USB stick can send mail in your name.
+To back up, close Pli Volant and copy that folder. In a portable edition, the key protecting your passwords travels with the folder: whoever gets the USB stick can send mail in your name.
 
 ## 2. Add a sender
 
@@ -56,7 +56,7 @@ alice@example.org;Alice;Lyon
 bruno@example.org;Bruno;Nantes
 ```
 
-In **Campagne** (Campaign), drop the file in **Contacts CSV** and check the address column. Cadenvoi works on a copy of your file.
+In **Campagne** (Campaign), drop the file in **Contacts CSV** and check the address column. Pli Volant works on a copy of your file.
 
 ![Imported list and personalised message](images/campagne.png)
 
@@ -74,7 +74,7 @@ Under **Options**, set the delay between messages and, if needed, an hourly limi
 
 - By default a sender sends at most **100 messages per 24 hours**. The campaign then waits and resumes by itself. Change this in **Paramètres** (Settings) to match your provider's rules.
 - **Rotation** shares a campaign between several senders.
-- Keep the computer on and Cadenvoi open. A missed campaign leaves at the next start.
+- Keep the computer on and Pli Volant open. A missed campaign leaves at the next start.
 - **Arrêter** (Stop) pauses the campaign; resume it from **Historique** (History).
 
 ## 6. Read the report
@@ -113,7 +113,7 @@ You need web hosting with PHP 8.1 or later and an HTTPS address. In **Paramètre
 |---|---|
 | Windows shows "Unknown publisher" | Check the file hash, then **More info** and **Run anyway**. |
 | Windows 11 blocks the installer with no other choice | Use the portable edition. |
-| "Cadenvoi est déjà ouvert" | A window already uses this data: find it in the taskbar. |
+| "Pli Volant est déjà ouvert" | A window already uses this data: find it in the taskbar. |
 | Empty window on Windows | Install [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/), included in Windows 11. |
 | The AppImage does not start | Install FUSE 2 (`libfuse2` or `libfuse2t64`), or run it with `--appimage-extract-and-run`. |
 | Authentication refused | Check login, port and security; try an app password. |
@@ -125,9 +125,9 @@ Check a download on Windows with `Get-FileHash .\file-name` and compare with `SH
 
 ## 13. FAQ
 
-**Does Cadenvoi send through its own servers?** No. Everything goes through your mail provider.
+**Does Pli Volant send through its own servers?** No. Everything goes through your mail provider.
 
-**Are my lists shared?** No, except with the servers needed for mail, checks and searches you start. See the [privacy page](https://github.com/piacentini-labs/cadenvoi/blob/main/PRIVACY.md).
+**Are my lists shared?** No, except with the servers needed for mail, checks and searches you start. See the [privacy page](https://github.com/piacentini-labs/pli-volant/blob/main/PRIVACY.md).
 
 **Can I use it at work?** Yes, free of charge. The license governs redistribution, not use.
 
@@ -135,6 +135,6 @@ Check a download on Windows with `Get-FileHash .\file-name` and compare with `SH
 
 ## 14. License and credits
 
-Cadenvoi 1.0.0. Created and developed by **Jessy Piacentini**. Published by Piacentini Labs. Copyright © 2026 Jessy Piacentini. Free software under GPL-3.0-only, without any warranty. Third-party components keep their own licenses, listed in `THIRD-PARTY-NOTICES.md`.
+Pli Volant 1.0.0. Created and developed by **Jessy Piacentini**. Published by Piacentini Labs. Copyright © 2026 Jessy Piacentini. Free software under GPL-3.0-only, without any warranty. Third-party components keep their own licenses, listed in `THIRD-PARTY-NOTICES.md`.
 
-Source code and issues: [github.com/piacentini-labs/cadenvoi](https://github.com/piacentini-labs/cadenvoi)
+Source code and issues: [github.com/piacentini-labs/pli-volant](https://github.com/piacentini-labs/pli-volant)
