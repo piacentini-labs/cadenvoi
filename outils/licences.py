@@ -20,7 +20,7 @@ leur propre licence et leurs propres auteurs. Toutes ces licences sont compatibl
 """
 STATIC = """| [Python](https://www.python.org/) | 3.13 | PSF-2.0 | toutes |
 | [Microsoft WebView2 SDK](https://developer.microsoft.com/microsoft-edge/webview2/) | fourni par pywebview | BSD-3-Clause ([texte](licences/Microsoft-WebView2.txt)) | Windows |
-| [Qt](https://www.qt.io/) et [PySide6](https://pyside.org/) | celles du paquet PySide6 | LGPL-3.0 ([texte](licences/LGPL-3.0.txt)) ; Qt WebEngine contient Chromium (BSD-3-Clause et autres) | Linux |
+| [Qt](https://www.qt.io/) et [PySide6](https://pyside.org/) | celles du paquet PySide6 | LGPL-3.0 ([texte](licences/LGPL-3.0.txt)), certains modules GPL-3.0 ; Qt WebEngine contient Chromium (BSD-3-Clause et autres) | Linux |
 | [PyInstaller](https://pyinstaller.org/) (chargeur) | 6 | GPL-2.0-or-later avec exception | Windows installée, Linux |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) (installeur) | 6 | Inno Setup License | Windows installée |
 | [AppImage runtime](https://github.com/AppImage/type2-runtime) | - | MIT | Linux portable |
@@ -31,7 +31,12 @@ STATIC = """| [Python](https://www.python.org/) | 3.13 | PSF-2.0 | toutes |
 Ces bibliothèques sont fournies sans modification, en fichiers séparés que vous pouvez remplacer par votre propre version.
 Sources : <https://download.qt.io/official_releases/QtForPython/> et <https://code.qt.io/>.
 Mentions de Qt WebEngine et de Chromium : <https://doc.qt.io/qt-6/qtwebengine-licensing.html>.
-Les éditions Linux contiennent aussi des bibliothèques du système Ubuntu, sous leurs licences libres d'origine.
+
+## Bibliothèques du système Ubuntu (éditions Linux)
+
+Les éditions Linux contiennent aussi des bibliothèques d'Ubuntu 22.04, sans modification, sous leurs licences libres d'origine.
+Le dossier `licences/ubuntu` de ces éditions contient la licence de chaque paquet, et `PAQUETS.tsv` sa version exacte.
+Sources : <https://packages.ubuntu.com/jammy/> et <https://launchpad.net/ubuntu/+source/>.
 
 ## Services en ligne
 

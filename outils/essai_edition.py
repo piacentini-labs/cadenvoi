@@ -6,6 +6,7 @@ Exemple : python outils/essai_edition.py --donnees DOSSIER_ATTENDU -- programme 
 import argparse
 import json
 import os
+import re
 import signal
 import socketserver
 import subprocess
@@ -59,6 +60,36 @@ def lancer(commande, env):
     sys.exit("ÉCHEC : pas de réponse après 60 s")
 
 
+def fenetre():
+    """Largeur de la vraie fenêtre de l'application, ou 0 (les boîtes d'erreur sont trop petites)."""
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        user32, tailles = ctypes.windll.user32, [0]
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def voir(h, _):
+            titre, r = ctypes.create_unicode_buffer(99), wintypes.RECT()
+            user32.GetWindowTextW(h, titre, 99)
+            if titre.value == "Cadenvoi" and user32.IsWindowVisible(h):
+                user32.GetWindowRect(h, ctypes.byref(r))
+                tailles.append(r.right - r.left)
+            return True
+
+        user32.EnumWindows(voir, 0)
+        return max(tailles)
+    arbre = subprocess.run(["xwininfo", "-root", "-tree"], capture_output=True, text=True).stdout
+    return max([0, *(int(m) for m in re.findall(r'"Cadenvoi": \(.*?\)\s+(\d+)x\d+', arbre))])
+
+
+def attendre_fenetre():
+    for _ in range(40):
+        if fenetre() >= 900:
+            return True
+        time.sleep(1)
+    return False
+
+
 def arreter(p):
     if os.name == "nt":
         subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
@@ -89,6 +120,7 @@ def main():
         p, page = lancer(a.commande, env)
         try:
             verifier("version 1.0.0" in page and "Jessy Piacentini" in page, "interface, version 1.0.0 et auteur")
+            verifier(attendre_fenetre(), "fenêtre de l'application ouverte")
             verifier(appel("GET", "/api/senders") == [], "aucun expéditeur au premier lancement")
             appel("POST", "/api/senders", {"name": "Essai", "email": "essai@exemple.test", "smtp_host": "127.0.0.1",
                                            "smtp_port": smtp.server_address[1], "security": "NONE", "auth": False})

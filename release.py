@@ -38,6 +38,35 @@ def copy_docs(app: Path):
     shutil.copytree(ROOT / "licences", app / "licences")
 
 
+def system_library(name: str) -> str:
+    """Chemin d'une bibliothèque du système Linux, ou chaîne vide."""
+    lines = subprocess.run(["/sbin/ldconfig", "-p"], capture_output=True, text=True, check=True).stdout.splitlines()
+    return next((l.split("=> ")[1] for l in lines if l.split() and l.split()[0] == name and "x86-64" in l), "")
+
+
+def copy_system_licenses(app: Path):
+    """Joint la licence de chaque paquet Ubuntu dont une bibliothèque est embarquée, avec sa version exacte."""
+    out, packages = app / "licences/ubuntu", {}
+    out.mkdir()
+    for f in sorted((app / "_internal").rglob("*.so*")):
+        path = system_library(f.name)
+        for candidate in {path, str(Path(path).resolve())} if path else ():
+            r = subprocess.run(["dpkg", "-S", candidate], capture_output=True, text=True)
+            if r.returncode == 0:
+                packages.setdefault(r.stdout.split(": ")[0].split(",")[0], []).append(f.name)
+                break
+    if not packages:
+        sys.exit("Licences des bibliothèques du système introuvables")
+    lines = []
+    for package, files in sorted(packages.items()):
+        name = package.split(":")[0]
+        shutil.copy(f"/usr/share/doc/{name}/copyright", out / f"{name}.txt")
+        info = subprocess.run(["dpkg-query", "-W", "-f", "${Version}\t${source:Package}", package],
+                              capture_output=True, text=True, check=True).stdout
+        lines.append(f"{name}\t{info}\t{' '.join(sorted(set(files)))}\n")
+    (out / "PAQUETS.tsv").write_text("paquet\tversion\tsource\tfichiers\n" + "".join(lines), encoding="utf-8")
+
+
 def compile_app(work: Path) -> Path:
     """Compile le programme (dossier) hors du projet : aucune donnée existante n'est touchée."""
     args = ["--noconfirm", "--log-level", "WARN", "--onedir", "--console", "--name", NAME,
@@ -50,10 +79,14 @@ def compile_app(work: Path) -> Path:
         args += ["--hidden-import", "webview.platforms.edgechromium", "--version-file", ROOT / "version_info.txt"]
     else:
         args += ["--hidden-import", "webview.platforms.qt", "--hidden-import", "PySide6.QtWebEngineWidgets",
-                 "--hidden-import", "PySide6.QtWebChannel"]
+                 "--hidden-import", "PySide6.QtWebChannel",
+                 # Qt WebEngine en a besoin, mais PyInstaller l'écarte : sans elle, la fenêtre ne s'ouvre pas
+                 "--add-binary", f"{system_library('libwayland-server.so.0')}{os.pathsep}."]
     run(sys.executable, "-m", "PyInstaller", *args, ROOT / "launcher.py", cwd=ROOT)
     app = work / "dist" / NAME
     copy_docs(app)
+    if not WINDOWS:
+        copy_system_licenses(app)
     return app
 
 
@@ -116,7 +149,8 @@ def linux(app: Path, work: Path):
         f"Package: cadenvoi\nVersion: {VERSION}\nArchitecture: amd64\nSection: mail\nPriority: optional\n"
         f"Installed-Size: {size}\nMaintainer: Jessy Piacentini <jessypiacentini1984@gmail.com>\n"
         "Homepage: https://github.com/piacentini-labs/cadenvoi\n"
-        "Depends: libc6, libnss3, libegl1, libgl1, libxcb-cursor0, libxkbcommon-x11-0, libasound2t64 | libasound2\n"
+        "Depends: libc6, libnss3, libegl1, libgl1, libdrm2, libwayland-client0, libwayland-cursor0, libwayland-server0, "
+        "libxcb1, libxcb-dri3-0, libxcb-cursor0, libxkbcommon-x11-0, libasound2t64 | libasound2\n"
         "Description: Campagnes email personnalisees\n Creation, envoi, programmation et bilan de campagnes email.\n Createur et developpeur : Jessy Piacentini (Piacentini Labs).\n")
     run("dpkg-deb", "--root-owner-group", "--build", deb, OUT / f"{NAME}-{VERSION}-Linux-amd64.deb")
 

@@ -14,4 +14,5 @@ Version suivie / Supported version: 1.0.x.
 - Les mots de passe SMTP sont chiffrés. La clé est rangée sur le même ordinateur : ce chiffrement ne protège pas contre une personne qui a accès à votre session ou à votre dossier portable.
 - Listes, brouillons et journaux ne sont pas chiffrés.
 - Le mot de passe facultatif protège l'interface, pas les fichiers.
+- Sous Linux, si le système interdit le bac à sable de Qt WebEngine (cas d'Ubuntu 24.04), la fenêtre s'ouvre sans lui. Elle n'affiche que l'application locale.
 - Lors de l'extraction, les certificats des sites visités ne sont pas vérifiés, afin de lire aussi les sites mal configurés. Aucun identifiant n'y est envoyé.
