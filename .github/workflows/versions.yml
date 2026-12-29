@@ -1,0 +1,71 @@
+# Teste le projet, construit les quatre éditions et essaie chacune d'elles. Ne signe et ne publie rien.
+name: Tests et éditions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  construire:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env: { PYTHONUTF8: "1" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7.1.0
+        with: { python-version: "3.13" }
+      - if: runner.os == 'Linux'
+        run: >
+          sudo apt-get update && sudo apt-get install -y php-cli xvfb libnss3 libegl1 libgl1 libxcb-cursor0
+          libxkbcommon-x11-0 libasound2 libxcb-icccm4 libxcb-keysyms1 libxcb-xkb1 libxcb-shape0 libxcb-image0
+      - run: pip install -r requirements.txt -c versions-testees.txt pyinstaller
+      - if: runner.os == 'Linux'
+        run: pip install "pywebview[pyside6]" -c versions-testees.txt
+      - run: python -m unittest discover -t . tests
+      - if: runner.os == 'Windows'
+        run: choco install innosetup -y --no-progress
+      - run: python release.py
+      - name: Essai de l'édition Windows classique
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem versions/*-Windows-installeur.exe
+          Start-Process $f -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/DIR=C:\essai-installe" -Wait
+          python outils/essai_edition.py --donnees "{maison}\Cadenvoi" -- C:\essai-installe\Cadenvoi.exe
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Process C:\essai-installe\unins000.exe -ArgumentList "/VERYSILENT" -Wait
+          Start-Sleep 5
+          if (Test-Path C:\essai-installe\Cadenvoi.exe) { throw "désinstallation incomplète" }
+      - name: Essai de l'édition Windows portable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-ChildItem versions/*-Windows-portable.zip) C:\essai-portable
+          $d = "C:\essai-portable\Cadenvoi-portable"
+          python outils/essai_edition.py --donnees "$d\data" -- "$d\python\pythonw.exe" "$d\launcher.py"
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Essai de l'édition Linux classique
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y ./versions/*-Linux-amd64.deb
+          xvfb-run -a python outils/essai_edition.py --donnees "{maison}/.local/share/cadenvoi" -- cadenvoi
+          sudo apt-get remove -y cadenvoi
+      - name: Essai de l'édition Linux portable
+        if: runner.os == 'Linux'
+        env: { APPIMAGE_EXTRACT_AND_RUN: "1" }
+        run: |
+          mkdir /tmp/essai && cp versions/*.AppImage /tmp/essai/ && chmod +x /tmp/essai/*.AppImage
+          xvfb-run -a python outils/essai_edition.py --donnees /tmp/essai/data -- /tmp/essai/*.AppImage
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: editions-${{ runner.os }}
+          path: versions/*
+          if-no-files-found: error

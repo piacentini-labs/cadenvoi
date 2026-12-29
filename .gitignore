@@ -1,0 +1,17 @@
+# Données personnelles : ne jamais publier
+/data/
+*.db
+*.key
+senders.json
+drafts.json
+*.csv
+.env
+relais-*.zip
+# Technique
+__pycache__/
+*.py[cod]
+.venv*/
+/versions/
+/build/
+/dist/
+*.spec

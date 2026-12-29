@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cadenvoi
+Comment=Campagnes email personnalisées
+Exec=cadenvoi
+Icon=cadenvoi
+Terminal=false
+Categories=Network;Email;

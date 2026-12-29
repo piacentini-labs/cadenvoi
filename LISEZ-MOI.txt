@@ -1,0 +1,28 @@
+CADENVOI 1.0.0
+==============
+Createur et developpeur : Jessy Piacentini - Piacentini Labs
+Copyright (C) 2026 Jessy Piacentini - Licence GPL-3.0-only (fichier LICENSE)
+
+DEMARRER
+  Windows installe   menu Demarrer > Cadenvoi
+  Windows portable   extrayez tout le ZIP, puis double-cliquez sur Cadenvoi.bat
+  Linux installe     menu des applications > Cadenvoi
+  Linux portable     chmod +x Cadenvoi-1.0.0-Linux-portable-x86_64.AppImage, puis double-clic
+
+OU SONT MES DONNEES ?
+  Windows installe   %APPDATA%\Cadenvoi
+  Windows portable   dossier "data" a cote du programme
+  Linux installe     ~/.local/share/cadenvoi et ~/.config/cadenvoi
+  Linux portable     dossier "data" a cote de l'AppImage
+
+VERSION PORTABLE : ATTENTION
+  Les expediteurs et la cle qui protege leurs mots de passe voyagent avec le dossier.
+  Toute personne qui obtient la cle USB peut envoyer des emails en votre nom.
+  Au premier lancement, les expediteurs deja enregistres sur ce PC sont repris.
+
+WINDOWS 11 REFUSE L'INSTALLEUR ?
+  Le programme n'a pas de signature d'editeur. Si le "Controle intelligent des
+  applications" est actif, utilisez l'edition portable (Python officiel signe).
+
+GUIDE COMPLET, AIDE ET CODE SOURCE
+  https://github.com/piacentini-labs/cadenvoi

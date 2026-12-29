@@ -1,0 +1,19 @@
+RELAIS DE SUIVI - INSTALLATION SUR VOTRE HEBERGEMENT
+============================================
+
+A quoi il sert : compter les clics et les ouvertures, et recevoir les
+desinscriptions. Il ne stocke aucune adresse email.
+
+1. Dans l'application : Parametres > Suivi en ligne > "Telecharger le relais".
+2. Chez votre hebergeur, ouvrez le gestionnaire de fichiers, dossier public_html
+   (Hostinger : hPanel > Sites web > Gestionnaire de fichiers).
+3. Deposez le ZIP, puis "Extraire". Un dossier "suivi" apparait.
+4. Dans l'application, saisissez l'adresse, par exemple :
+      https://votre-domaine.fr/suivi/index.php
+5. Cliquez sur "Enregistrer et tester".
+
+Important
+- PHP 8.1 ou plus recent, et HTTPS actif sur le domaine.
+- Ne partagez pas ce ZIP : config.php contient votre cle secrete.
+- Laissez le relais en ligne : les liens des emails deja envoyes passent par lui.
+- Pour mettre a jour, remplacez index.php sans supprimer evenements.php.

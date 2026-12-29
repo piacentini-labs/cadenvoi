@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "^(config|evenements)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.txt$">
+  Require all denied
+</FilesMatch>

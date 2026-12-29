@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Recherche B2B - Cadenvoi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --bg: #0f0f1a;
+    --panel: #1a1a2e;
+    --panel-2: #232342;
+    --border: #2d2d4a;
+    --text: #e8e8f0;
+    --muted: #8888a8;
+    --accent: #7c5cff;
+    --accent-hover: #9678ff;
+    --success: #4ade80;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 32px; min-height: 100vh;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  .subtitle { color: var(--muted); margin-bottom: 24px; }
+  .back-link {
+    color: var(--accent); text-decoration: none; font-size: 14px;
+    display: inline-block; margin-bottom: 24px;
+  }
+  .back-link:hover { color: var(--accent-hover); }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; margin-bottom: 24px;
+  }
+  .form-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+  label {
+    display: block; font-size: 12px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px; letter-spacing: 0.5px;
+  }
+  input, select {
+    width: 100%; padding: 10px 12px; border-radius: 8px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    color: var(--text); font-size: 14px;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+  .options-row {
+    display: flex; gap: 20px; align-items: center; margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .checkbox { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .checkbox input { width: auto; }
+  .btn {
+    padding: 10px 20px; border: none; border-radius: 8px;
+    background: var(--accent); color: white; font-weight: 600;
+    cursor: pointer; font-size: 14px; transition: background 0.15s;
+  }
+  .btn:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary { background: var(--panel-2); border: 1px solid var(--border); }
+  .btn-danger { background: var(--danger); }
+  .progress-bar {
+    width: 100%; height: 8px; background: var(--panel-2);
+    border-radius: 4px; overflow: hidden; margin: 12px 0;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent);
+    transition: width 0.3s ease; width: 0%;
+  }
+  .status-msg { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  table {
+    width: 100%; border-collapse: collapse; margin-top: 12px;
+    font-size: 13px;
+  }
+  th {
+    text-align: left; padding: 10px 12px; background: var(--panel-2);
+    border-bottom: 1px solid var(--border); font-weight: 600;
+    color: var(--muted); text-transform: uppercase; font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:hover td { background: rgba(124, 92, 255, 0.05); }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 500;
+  }
+  .badge-osm { background: rgba(74, 222, 128, 0.15); color: var(--success); }
+  .badge-web { background: rgba(124, 92, 255, 0.15); color: var(--accent); }
+  .email-list { color: var(--success); font-size: 12px; }
+  .empty { text-align: center; padding: 40px; color: var(--muted); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .stats-row {
+    display: flex; gap: 20px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--panel-2); padding: 10px 16px; border-radius: 8px;
+    font-size: 13px;
+  }
+  .stat strong { color: var(--accent); font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="/" class="back-link">&larr; Retour à l'application principale</a>
+  <h1>Recherche B2B par secteur + zone</h1>
+  <p class="subtitle">Trouve des entreprises par métier et zone géographique, puis extrait leurs emails. Sources : OpenStreetMap + recherche web.<br>
+  <small style="color: var(--muted);">Indiquez au moins une province, une ville ou un code postal : plus la zone est petite, plus la recherche est précise.</small></p>
+
+  <div class="panel">
+    <h2 style="font-size: 16px; margin-bottom: 16px;">Configuration de la recherche</h2>
+    <div class="form-grid">
+      <div>
+        <label>Secteur / Métier *</label>
+        <input id="sector" type="text" list="sectorList" placeholder="ex: plombier, boulanger, charpentier...">
+        <datalist id="sectorList"></datalist>
+      </div>
+      <div>
+        <label>Pays *</label>
+        <input id="country" type="text" value="Belgium">
+      </div>
+      <div>
+        <label>Province / Région</label>
+        <input id="province" type="text" placeholder="ex: Liege, Hainaut, Brabant wallon">
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top: 0;">
+      <div>
+        <label>Ville</label>
+        <input id="city" type="text" placeholder="ex: Liege, Namur, Bruxelles">
+      </div>
+      <div>
+        <label>Code postal</label>
+        <input id="postal_code" type="text" placeholder="ex: 4000, 5000">
+      </div>
+      <div>
+        <label>Nombre max de résultats</label>
+        <input id="max_results" type="number" value="50" min="5" max="200" style="width: 100%;">
+      </div>
+    </div>
+    <div class="options-row">
+      <label class="checkbox">
+        <input type="checkbox" id="enrich_emails" checked>
+        Extraire les emails des sites (plus long mais indispensable)
+      </label>
+    </div>
+    <div style="display: flex; gap: 12px; margin-top: 16px;">
+      <button id="btnSearch" class="btn">Lancer la recherche</button>
+      <button id="btnStop" class="btn btn-danger" disabled>Arrêter</button>
+      <button id="btnExport" class="btn btn-secondary" disabled>Exporter CSV</button>
+    </div>
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    <div id="statusMsg" class="status-msg">Prêt.</div>
+  </div>
+
+  <div class="panel">
+    <div class="stats-row">
+      <div class="stat">Total : <strong id="statTotal">0</strong></div>
+      <div class="stat">Avec email : <strong id="statEmails">0</strong></div>
+      <div class="stat">Avec téléphone : <strong id="statPhones">0</strong></div>
+      <div class="stat">Avec site web : <strong id="statWebsites">0</strong></div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Données cartographiques © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--accent)">les contributeurs d'OpenStreetMap</a>, licence ODbL. Vérifiez que vous avez le droit de contacter chaque adresse.</p>
+    <div id="resultsContainer">
+      <div class="empty">Aucun résultat pour l'instant. Lancez une recherche ci-dessus.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let pollTimer = null;
+
+async function loadSectors() {
+  try {
+    const r = await fetch('/api/business/sectors');
+    const data = await r.json();
+    const dl = document.getElementById('sectorList');
+    dl.innerHTML = data.sectors.map(s => `<option value="${s}">`).join('');
+  } catch (e) { console.error(e); }
+}
+
+async function startSearch() {
+  const body = {
+    sector:        document.getElementById('sector').value.trim(),
+    city:          document.getElementById('city').value.trim(),
+    country:       document.getElementById('country').value.trim(),
+    province:      document.getElementById('province').value.trim(),
+    postal_code:   document.getElementById('postal_code').value.trim(),
+    max_results:   parseInt(document.getElementById('max_results').value, 10),
+    enrich_emails: document.getElementById('enrich_emails').checked,
+  };
+  if (!body.sector) { alert('Secteur / métier obligatoire.'); return; }
+  if (!body.city && !body.province && !body.postal_code) {
+    alert('Veuillez renseigner au moins une zone : ville, province ou code postal.'); return;
+  }
+
+  document.getElementById('statusMsg').textContent = 'Envoi de la requete...';
+  try {
+    const r = await fetch('/api/business/search', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body)
+    });
+    const data = await r.json();
+    if (!r.ok) { alert('Erreur : ' + (data.error || r.statusText)); return; }
+
+    setUiRunning(true);
+    startPolling();
+  } catch (e) {
+    document.getElementById('statusMsg').textContent = 'Erreur reseau : ' + e.message;
+  }
+}
+
+async function stopSearch() {
+  await fetch('/api/business/stop', {method: 'POST'});
+}
+
+async function poll() {
+  try {
+    const r = await fetch('/api/business/state');
+    const s = await r.json();
+    const pct = s.total > 0 ? Math.min(100, (s.progress / s.total * 100)) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('statusMsg').textContent = s.message || '';
+    renderResults(s.results || []);
+    if (!s.running) {
+      setUiRunning(false);
+      stopPolling();
+      document.getElementById('btnExport').disabled = !(s.results && s.results.length);
+    }
+  } catch (e) { console.error('Poll error:', e); }
+}
+
+function startPolling() { stopPolling(); pollTimer = setInterval(poll, 800); poll(); }
+function stopPolling()  { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+
+function setUiRunning(running) {
+  document.getElementById('btnSearch').disabled = running;
+  document.getElementById('btnStop').disabled = !running;
+}
+
+function renderResults(rows) {
+  const c = document.getElementById('resultsContainer');
+  document.getElementById('statTotal').textContent = rows.length;
+  document.getElementById('statEmails').textContent = rows.filter(r => r.emails && r.emails.length).length;
+  document.getElementById('statPhones').textContent = rows.filter(r => r.phone).length;
+  document.getElementById('statWebsites').textContent = rows.filter(r => r.website).length;
+
+  if (!rows.length) {
+    c.innerHTML = '<div class="empty">Aucun résultat pour l\'instant.</div>';
+    return;
+  }
+  const esc = s => (s || '').toString().replace(/[<>&"']/g, x => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[x]));
+  const web = u => /^https?:\/\//i.test(u) ? u : 'https://' + u;   // jamais de lien javascript:
+  c.innerHTML = `<table>
+    <thead><tr>
+      <th>Nom</th><th>Adresse</th><th>Téléphone</th>
+      <th>Site web</th><th>Emails</th><th>Source</th>
+    </tr></thead>
+    <tbody>
+      ${rows.map(r => `<tr>
+        <td><strong>${esc(r.name)}</strong></td>
+        <td>${esc(r.address)} ${esc(r.postal_code)} ${esc(r.city)}</td>
+        <td>${esc(r.phone)}</td>
+        <td>${r.website ? `<a href="${esc(web(r.website))}" target="_blank" rel="noopener">${esc(r.website.replace(/^https?:\/\//, ''))}</a>` : ''}</td>
+        <td class="email-list">${(r.emails || []).map(esc).join('<br>')}</td>
+        <td><span class="badge badge-${r.source}">${esc(r.source)}</span></td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+document.getElementById('btnSearch').onclick = startSearch;
+document.getElementById('btnStop').onclick   = stopSearch;
+document.getElementById('btnExport').onclick = async () => {
+  try {
+    const r = await fetch('/api/business/export/csv');
+    if (!r.ok) {
+      const err = await r.json().catch(() => ({}));
+      alert('Export impossible : ' + (err.error || 'aucun résultat'));
+      return;
+    }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'leads_b2b.csv'; a.click();
+    URL.revokeObjectURL(url);
+  } catch (e) { alert('Erreur export : ' + e.message); }
+};
+
+loadSectors();
+poll();  // Reprise si une recherche etait deja en cours
+</script>
+</body>
+</html>
