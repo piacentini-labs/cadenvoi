@@ -3,7 +3,7 @@
 
 Windows : installeur (Inno Setup) et ZIP portable (Python officiel signé + sources).
   Linux : paquet .deb et AppImage portable.
-Prérequis Linux : pip install -r requirements.txt "pywebview[pyside6]" pyinstaller, et dpkg-deb.
+Prérequis Linux : pip install -r requirements.txt "pywebview[pyside6]" pyinstaller, dpkg-deb et desktop-file-utils.
 """
 import hashlib
 import os
@@ -67,7 +67,8 @@ def windows_python(work: Path):
     signer = subprocess.run(
         ["powershell", "-NoProfile", "-Command",
          "$s = Get-AuthenticodeSignature $env:CADENVOI_EXE; \"$($s.Status) $($s.SignerCertificate.Subject)\""],
-        env={**os.environ, "CADENVOI_EXE": str(app / "python/pythonw.exe")}, capture_output=True, text=True).stdout
+        # PSModulePath hérité de PowerShell 7 empêcherait Windows PowerShell de lire les signatures
+        env={**{k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}, "CADENVOI_EXE": str(app / "python/pythonw.exe")}, capture_output=True, text=True).stdout
     if not signer.startswith("Valid ") or "Python Software Foundation" not in signer:
         sys.exit(f"Signature de Python inattendue : {signer}")
     run(sys.executable, "-m", "pip", "install", "-q", "--only-binary", ":all:", "--no-binary", "proxy_tools", "--no-compile",

@@ -31,7 +31,7 @@ python release.py
 ```
 
 - **Windows** (avec [Inno Setup 6](https://jrsoftware.org/isdl.php)) : installeur et ZIP portable.
-- **Linux** (avec `dpkg-deb`) : paquet `.deb` et AppImage.
+- **Linux** (avec `dpkg-deb` et `desktop-file-utils`) : paquet `.deb` et AppImage.
 
 Les fichiers et leurs empreintes arrivent dans `versions/`. `outils/essai_edition.py` essaie ensuite une édition : lancement, campagne fictive et relance. Le flux [versions.yml](.github/workflows/versions.yml) fait tout cela sur GitHub.
 
