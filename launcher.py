@@ -47,6 +47,9 @@ hide_console_window()
 # =============================================================================
 def find_free_port(preferred: int = 5000) -> int:
     with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as s:
+        if os.name != "nt":
+            # Relance immédiate sous Linux : le port libéré reste utilisable, comme pour le serveur lui-même
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             s.bind(("127.0.0.1", preferred))
             return preferred
