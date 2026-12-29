@@ -661,6 +661,10 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
   box-shadow: 0 2px 8px rgba(91,141,239,0.4);
 }
 
+/* Selon la police du système, les boutons du message passent à la ligne au lieu d'être coupés */
+#message-card .card-header { flex-wrap: wrap; }
+#message-card .tab-btn { padding: 0.4rem 0.8rem; }
+
 /* ═══ PROGRESS ══════════════════════════════════════════ */
 .progress-panel {
   border-radius: var(--radius);
