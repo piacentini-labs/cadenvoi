@@ -86,6 +86,9 @@ def compile_app(work: Path) -> Path:
     app = work / "dist" / NAME
     copy_docs(app)
     if not WINDOWS:
+        # Une version embarquée plus ancienne que celle du système empêche ses pilotes graphiques de se charger
+        for name in ("libstdc++.so.6", "libgcc_s.so.1"):
+            (app / "_internal" / name).unlink()
         copy_system_licenses(app)
     return app
 
@@ -149,7 +152,7 @@ def linux(app: Path, work: Path):
         f"Package: cadenvoi\nVersion: {VERSION}\nArchitecture: amd64\nSection: mail\nPriority: optional\n"
         f"Installed-Size: {size}\nMaintainer: Jessy Piacentini <jessypiacentini1984@gmail.com>\n"
         "Homepage: https://github.com/piacentini-labs/cadenvoi\n"
-        "Depends: libc6, libnss3, libegl1, libgl1, libdrm2, libwayland-client0, libwayland-cursor0, libwayland-server0, "
+        "Depends: libc6, libstdc++6, libgcc-s1, libnss3, libegl1, libgl1, libdrm2, libwayland-client0, libwayland-cursor0, libwayland-server0, "
         "libxcb1, libxcb-dri3-0, libxcb-cursor0, libxkbcommon-x11-0, libasound2t64 | libasound2\n"
         "Description: Campagnes email personnalisees\n Creation, envoi, programmation et bilan de campagnes email.\n Createur et developpeur : Jessy Piacentini (Piacentini Labs).\n")
     run("dpkg-deb", "--root-owner-group", "--build", deb, OUT / f"{NAME}-{VERSION}-Linux-amd64.deb")
